@@ -1,7 +1,33 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/computerrblue/assignment1/library"
+)
 
 func main() {
-	fmt.Println("Hello world")
+	sc := bufio.NewScanner(os.Stdin)
+	lib := library.NewLibrary()
+
+	for {
+		fmt.Println()
+		fmt.Println("1. Library  2. Shapes  3. Company  4. Bank  0. Exit")
+		fmt.Print("> ")
+		if !sc.Scan() {
+			return
+		}
+		switch strings.TrimSpace(sc.Text()) {
+		case "1":
+			library.RunMenu(lib, sc)
+		case "0":
+			fmt.Println("Bye!")
+			return
+		default:
+			fmt.Println("Not implemented yet.")
+		}
+	}
 }
