@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/computerrblue/assignment1/library"
+	"github.com/computerrblue/assignment1/shapes"
 )
 
 func main() {
@@ -23,6 +24,8 @@ func main() {
 		switch strings.TrimSpace(sc.Text()) {
 		case "1":
 			library.RunMenu(lib, sc)
+		case "2":
+			shapes.Run()
 		case "0":
 			fmt.Println("Bye!")
 			return
