@@ -1,6 +1,9 @@
 package company
 
-import "fmt"
+import (
+	"fmt"
+	"sort"
+)
 
 type Employee interface {
 	GetDetails() string
@@ -42,4 +45,40 @@ func (c *Company) AddEmployee(id uint64, e Employee) error {
 	}
 	c.employees[id] = e
 	return nil
+}
+
+func (c *Company) ListEmployees() {
+	ids := make([]uint64, 0, len(c.employees))
+	for id := range c.employees {
+		ids = append(ids, id)
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+
+	for _, id := range ids {
+		fmt.Println(c.employees[id].GetDetails())
+	}
+}
+
+func Run() {
+	c := NewCompany()
+
+	fmt.Println()
+	fmt.Println("=== Company ===")
+
+	staff := []Employee{
+		FullTimeEmployee{ID: 1, Name: "Aliya", MonthlySalary: 450000},
+		PartTimeEmployee{ID: 2, Name: "Daniyar", HourlyRate: 3000, HoursWorked: 40},
+		FullTimeEmployee{ID: 3, Name: "Madina", MonthlySalary: 520000},
+	}
+	for i, e := range staff {
+		if err := c.AddEmployee(uint64(i+1), e); err != nil {
+			fmt.Println("Error:", err)
+		}
+	}
+
+	if err := c.AddEmployee(2, FullTimeEmployee{ID: 2, Name: "Copy"}); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	c.ListEmployees()
 }

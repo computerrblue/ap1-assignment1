@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/computerrblue/assignment1/company"
 	"github.com/computerrblue/assignment1/library"
 	"github.com/computerrblue/assignment1/shapes"
 )
@@ -26,6 +27,8 @@ func main() {
 			library.RunMenu(lib, sc)
 		case "2":
 			shapes.Run()
+		case "3":
+			company.Run()
 		case "0":
 			fmt.Println("Bye!")
 			return
