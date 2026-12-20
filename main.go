@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/computerrblue/assignment1/bank"
 	"github.com/computerrblue/assignment1/company"
 	"github.com/computerrblue/assignment1/library"
 	"github.com/computerrblue/assignment1/shapes"
@@ -14,6 +15,7 @@ import (
 func main() {
 	sc := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	account := bank.NewBankAccount("KZ001", "Amir")
 
 	for {
 		fmt.Println()
@@ -29,6 +31,8 @@ func main() {
 			shapes.Run()
 		case "3":
 			company.Run()
+		case "4":
+			bank.RunMenu(account, sc)
 		case "0":
 			fmt.Println("Bye!")
 			return
